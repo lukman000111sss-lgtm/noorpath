@@ -40,6 +40,9 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
+      - name: Ensure Android Gradle project exists
+        run: flutter create --platforms=android --org com.example.noorpath .
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -51,4 +54,3 @@ jobs:
         with:
           name: noorpath-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-
