@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 void main() {
@@ -33,9 +32,7 @@ class _NoorPathAppState extends State<NoorPathApp> {
       ),
       home: NoorPathHome(
         isBangla: isBangla,
-        onToggleLanguage: () {
-          setState(() => isBangla = !isBangla);
-        },
+        onToggleLanguage: () => setState(() => isBangla = !isBangla),
       ),
     );
   }
@@ -58,7 +55,7 @@ class NoorPathHome extends StatefulWidget {
 class _NoorPathHomeState extends State<NoorPathHome> {
   int tasbihCount = 0;
 
-  final List<Map<String, dynamic>> ibadahList = [
+  final List> ibadahList = [
     {'bn': '৫ ওয়াক্ত সালাত', 'en': '5 Daily Prayers', 'done': false},
     {'bn': 'কুরআন তিলাওয়াত', 'en': 'Quran Recitation', 'done': false},
     {'bn': 'সকাল-সন্ধ্যার দোয়া', 'en': 'Morning & Evening Dua', 'done': false},
@@ -102,33 +99,16 @@ class _NoorPathHomeState extends State<NoorPathHome> {
       },
       {
         'title': bn ? 'নামাজের সময়' : 'Prayer Times',
-        'sub': bn
-            ? 'ফজর, যোহর, আসর, মাগরিব, ইশা'
-            : 'Daily Salah Schedule',
+        'sub': bn ? 'ফজর, যোহর, আসর, মাগরিব, ইশা' : 'Daily Salah Schedule',
         'icon': Icons.access_time_filled_rounded,
         'page': ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            ListTile(
-              title: Text(bn ? 'ফজর' : 'Fajr'),
-              trailing: const Text('05:05 AM'),
-            ),
-            ListTile(
-              title: Text(bn ? 'যোহর' : 'Dhuhr'),
-              trailing: const Text('11:52 AM'),
-            ),
-            ListTile(
-              title: Text(bn ? 'আসর' : 'Asr'),
-              trailing: const Text('03:45 PM'),
-            ),
-            ListTile(
-              title: Text(bn ? 'মাগরিব' : 'Maghrib'),
-              trailing: const Text('05:12 PM'),
-            ),
-            ListTile(
-              title: Text(bn ? 'ইশা' : 'Isha'),
-              trailing: const Text('06:30 PM'),
-            ),
+            ListTile(title: Text(bn ? 'ফজর' : 'Fajr'), trailing: const Text('05:05 AM')),
+            ListTile(title: Text(bn ? 'যোহর' : 'Dhuhr'), trailing: const Text('11:52 AM')),
+            ListTile(title: Text(bn ? 'আসর' : 'Asr'), trailing: const Text('03:45 PM')),
+            ListTile(title: Text(bn ? 'মাগরিব' : 'Maghrib'), trailing: const Text('05:12 PM')),
+            ListTile(title: Text(bn ? 'ইশা' : 'Isha'), trailing: const Text('06:30 PM')),
           ],
         ),
       },
@@ -140,18 +120,11 @@ class _NoorPathHomeState extends State<NoorPathHome> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.navigation_rounded,
-                size: 84,
-                color: primary,
-              ),
+              Icon(Icons.navigation_rounded, size: 84, color: primary),
               const SizedBox(height: 12),
               Text(
                 bn ? 'কিবলা দিক: দক্ষিণ-পশ্চিম' : 'Qibla: South-West',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -166,9 +139,7 @@ class _NoorPathHomeState extends State<NoorPathHome> {
           children: [
             Card(
               child: ListTile(
-                title: Text(
-                  bn ? 'রাব্বি যিদনি ইলমা' : 'Rabbi Zidni Ilma',
-                ),
+                title: Text(bn ? 'রাব্বি যিদনি ইলমা' : 'Rabbi Zidni Ilma'),
                 subtitle: Text(
                   bn
                       ? 'হে আমার রব! আমার জ্ঞান বৃদ্ধি করুন।'
@@ -200,11 +171,7 @@ class _NoorPathHomeState extends State<NoorPathHome> {
               children: [
                 Text(
                   '$tasbihCount',
-                  style: TextStyle(
-                    fontSize: 48,
-                    fontWeight: FontWeight.bold,
-                    color: primary,
-                  ),
+                  style: TextStyle(fontSize: 48, fontWeight: FontWeight.bold, color: primary),
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
@@ -234,9 +201,7 @@ class _NoorPathHomeState extends State<NoorPathHome> {
                     : ibadahList[index]['en'] as String,
               ),
               onChanged: (val) {
-                setState(() {
-                  ibadahList[index]['done'] = val ?? false;
-                });
+                setState(() => ibadahList[index]['done'] = val ?? false);
                 setLocal(() {});
               },
             ),
@@ -263,19 +228,13 @@ class _NoorPathHomeState extends State<NoorPathHome> {
             decoration: BoxDecoration(
               color: primary.withOpacity(0.12),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: secondary.withOpacity(0.6),
-              ),
+              border: Border.all(color: secondary.withOpacity(0.6)),
             ),
             child: Text(
               bn
                   ? 'আসসালামু আলাইকুম! নূরপাথ অ্যাপে আপনাকে স্বাগতম।'
                   : 'Assalamu Alaikum! Welcome to NoorPath.',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: primary,
-              ),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primary),
             ),
           ),
           const SizedBox(height: 16),
@@ -283,19 +242,11 @@ class _NoorPathHomeState extends State<NoorPathHome> {
             (m) => Card(
               margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
-                leading: Icon(
-                  m['icon'] as IconData,
-                  color: primary,
-                ),
+                leading: Icon(m['icon'] as IconData, color: primary),
                 title: Text(m['title'] as String),
                 subtitle: Text(m['sub'] as String),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  _openPage(
-                    m['title'] as String,
-                    m['page'] as Widget,
-                  );
-                },
+                onTap: () => _openPage(m['title'] as String, m['page'] as Widget),
               ),
             ),
           ),
