@@ -23,6 +23,11 @@ jobs:
           channel: 'stable'
           flutter-version: '3.24.5'
 
+      - name: Fix Android Project
+        run: |
+          rm -rf android
+          flutter create . --platforms=android --project-name noorpath
+
       - name: Get dependencies
         run: flutter pub get
 
