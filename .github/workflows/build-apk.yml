@@ -1,32 +1,15 @@
-name: Build NoorPath APK
+name: build
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Ensure lib/main.dart exists
-        shell: bash
-        run: |
-          mkdir -p lib
-          if [ ! -f "lib/main.dart" ]; then
-            FOUND_MAIN=$(find . -maxdepth 4 -name "*main.dart" -not -path "./.dart_tool/*" -not -path "./build/*" | head -n 1)
-            if [ -n "$FOUND_MAIN" ]; then
-              cp "$FOUND_MAIN" lib/main.dart
-              echo "Copied $FOUND_MAIN to lib/main.dart"
-            else
-              echo "Error: No main.dart found in repository!"
-              exit 1
-            fi
-          fi
+      - uses: actions/checkout@v4
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -37,13 +20,10 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
           channel: 'stable'
+          flutter-version: '3.24.5'
 
-      - name: Ensure Android Gradle project exists
-        run: flutter create --platforms=android --org com.example.noorpath .
-
-      - name: Install dependencies
+      - name: Get dependencies
         run: flutter pub get
 
       - name: Build release APK
@@ -52,5 +32,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: noorpath-release-apk
+          name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
