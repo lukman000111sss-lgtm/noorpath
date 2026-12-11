@@ -55,7 +55,7 @@ class NoorPathHome extends StatefulWidget {
 class _NoorPathHomeState extends State<NoorPathHome> {
   int tasbihCount = 0;
 
-  final List> ibadahList = [
+  final Lis final ibadahList = [
     {'bn': '৫ ওয়াক্ত সালাত', 'en': '5 Daily Prayers', 'done': false},
     {'bn': 'কুরআন তিলাওয়াত', 'en': 'Quran Recitation', 'done': false},
     {'bn': 'সকাল-সন্ধ্যার দোয়া', 'en': 'Morning & Evening Dua', 'done': false},
@@ -228,7 +228,7 @@ class _NoorPathHomeState extends State<NoorPathHome> {
             decoration: BoxDecoration(
               color: primary.withOpacity(0.12),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: secondary.withOpacity(0.6)),
+              border: Border.border: Border.all(color: secondary.withOpacity(0.6)),
             ),
             child: Text(
               bn
