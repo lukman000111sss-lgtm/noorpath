@@ -55,7 +55,7 @@ class NoorPathHome extends StatefulWidget {
 class _NoorPathHomeState extends State<NoorPathHome> {
   int tasbihCount = 0;
 
-  final ibadahList = [
+  final List> ibadahList = [
     {'bn': '৫ ওয়াক্ত সালাত', 'en': '5 Daily Prayers', 'done': false},
     {'bn': 'কুরআন তিলাওয়াত', 'en': 'Quran Recitation', 'done': false},
     {'bn': 'সকাল-সন্ধ্যার দোয়া', 'en': 'Morning & Evening Dua', 'done': false},
